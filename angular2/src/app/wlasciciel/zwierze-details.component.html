@@ -1,0 +1,20 @@
+<div *ngIf="zwierze; else loading">
+  <h2>Szczegóły elementu (Zwierzę)</h2>
+
+  <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px;">
+    <p><strong>ID:</strong> {{ zwierze.id }}</p>
+    <p><strong>Imię:</strong> {{ zwierze.imie }}</p>
+
+    <p><strong>Data urodzenia:</strong> {{ zwierze.dataUrodzenia }}</p>
+  </div>
+
+  <button [routerLink]="['/wlasciciele', wlascicielId, 'wlasciciel-details']"
+          style="background-color: #555; color: white; padding: 8px 15px; border: none; cursor: pointer;">
+    Powrót
+  </button>
+</div>
+
+<ng-template #loading>
+  <p *ngIf="!error">Ładowanie danych...</p>
+  <p *ngIf="error" style="color:red">{{ error }}</p>
+</ng-template>

@@ -1,0 +1,18 @@
+<h2>Szczegóły właściciela</h2> <div *ngIf="loading">Ładowanie...</div>
+<div *ngIf="error" style="color:red">{{ error }}</div>
+
+<form *ngIf="!loading" (ngSubmit)="save()">
+
+  <div style="margin-bottom: 10px;">
+    <label>Imię</label><br />
+    <input name="imie" [(ngModel)]="imie" required />
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label>Nazwisko</label><br />
+    <input name="nazwisko" [(ngModel)]="nazwisko" required />
+  </div>
+
+  <button type="submit" [disabled]="!imie || !nazwisko">Zapisz</button>
+  <button type="button" (click)="cancel()">Anuluj</button>
+</form>

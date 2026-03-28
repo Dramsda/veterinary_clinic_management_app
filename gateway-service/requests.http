@@ -1,0 +1,117 @@
+@host = http://localhost:8082
+
+###Utworzenie pierwszego wlasciciela
+POST {{host}}/api/wlasciciel
+Content-Type: application/json
+
+{
+  "imie": "Julka",
+  "nazwisko": "Oliwkowska"
+}
+
+> {%
+    if (response.status === 201) {
+        const naglowek = response.headers.valueOf("Location");
+        if (naglowek) {
+            client.global.set("ownerId", naglowek.substring(naglowek.lastIndexOf('/') + 1));
+        } else {
+            console.log("Odpowiedx z serwera nie zawiera nagłowka Location");
+        }
+    } else {
+        console.log("Zly status:", response.status);
+    }
+%}
+
+
+
+### Pobranie listy wszystkich wlascicieli
+GET {{host}}/api/wlasciciel
+
+
+###  Pobranie jednego wlasciciela po ID
+GET {{host}}/api/wlasciciel/{{ownerId}}
+
+
+### Aktualizacja istniejacego wlasciciela
+PUT {{host}}/api/wlasciciel/{{ownerId}}
+Content-Type: application/json
+
+{
+  "imie": "Ola",
+  "nazwisko": "Petrul"
+}
+
+
+### Usuniecie wlasciciela po ID
+DELETE {{host}}/api/wlasciciel/{{ownerId}}
+
+
+
+### Utworzenie drugiego wlasciciela
+POST {{host}}/api/wlasciciel
+Content-Type: application/json
+
+{
+  "imie": "Anna",
+  "nazwisko": "koniuszek"
+}
+
+> {%
+    if (response.status === 201) {
+        const naglowek = response.headers.valueOf("Location");
+        if (naglowek) {
+            client.global.set("owner2Id", naglowek.substring(naglowek.lastIndexOf('/') + 1));
+        } else {
+            console.log("Odpowiedx z serwera nie zawiera nagłowka Location");
+        }
+    } else {
+        console.log("Zly status", response.status);
+    }
+%}
+
+
+
+###  Dodanie zwierzecia do wlasciciela
+POST {{host}}/api/wlasciciel/{{owner2Id}}/zwierzeta
+Content-Type: application/json
+
+{
+  "imie": "Kora",
+  "dataUrodzenia": "2025-11-21"
+}
+
+> {%
+    if (response.status === 201) {
+        const naglowek = response.headers.valueOf("Location");
+        if (naglowek) {
+            client.global.set("animalId", naglowek.substring(naglowek.lastIndexOf('/') + 1));
+        } else {
+            console.log("Odpowiedz z serwera nie zawiera nagłowka Location");
+        }
+    } else {
+        console.log("Zly status", response.status);
+    }
+%}
+
+
+
+### Pobranie listy zwierzat wlasciciela
+GET {{host}}/api/wlasciciel/{{owner2Id}}/zwierzeta
+
+
+### Proba pobrania wlasciciela, ktory nie istnieje
+GET {{host}}/api/wlasciciel/00000000-0000-0000-0000-000000000000
+
+
+### Proba pobrania listy zwierzat nieistniejacego wlasciciela
+GET {{host}}/api/wlasciciel/00000000-0000-0000-0000-000000000000/zwierzeta
+
+
+### Proba dodania zwierzecia do nieistniejacego wlasciciela
+POST {{host}}/api/wlasciciel/00000000-0000-0000-0000-000000000000/zwierzeta
+Content-Type: application/json
+
+{
+  "imie": "Buk",
+  "dataUrodzenia": "2025-11-21"
+}

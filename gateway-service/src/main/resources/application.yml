@@ -1,0 +1,12 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: wlasciciel-service
+          uri: http://wlasciciel-service:8080
+          predicates:
+            - Path=/api/wlasciciel/**
+        - id: zwierze-service
+          uri: http://zwierze-service:8080
+          predicates:
+            - Path=/api/zwierze/**

@@ -1,0 +1,20 @@
+<h2>Edycja zwierzęcia</h2>
+
+<div *ngIf="error" style="color: red; margin-bottom: 10px;">{{ error }}</div>
+
+<form (ngSubmit)="save()">
+
+  <div style="margin-bottom: 10px;">
+    <label>Imię</label><br>
+    <input type="text" name="imie" [(ngModel)]="imie" required>
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label>Data urodzenia</label><br>
+    <input type="date" name="dataUrodzenia" [(ngModel)]="dataUrodzenia" required>
+  </div>
+
+  <button type="submit" [disabled]="!imie || !dataUrodzenia">Zapisz zmiany</button>
+
+  <button type="button" (click)="cancel()" style="margin-left: 10px;">Anuluj</button>
+</form>

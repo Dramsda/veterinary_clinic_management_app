@@ -1,0 +1,56 @@
+<h2>Szczegóły właściciela i jego zwierzęta</h2>
+
+<p><b>ID właściciela:</b> {{ wlascicielId }}</p>
+
+<button [routerLink]="['/wlasciciele', wlascicielId, 'zwierzeta', 'new']"
+        style="margin-bottom: 20px; cursor: pointer;">
+  + Dodaj nowe zwierzę
+</button>
+
+<hr />
+
+<div *ngIf="!error; else blad">
+
+  <p><b>Liczba zwierząt:</b> {{ zwierzaki.length }}</p>
+
+  <div *ngIf="zwierzaki.length > 0; else brakDanych">
+    <table border="1" style="width: 100%; border-collapse: collapse;">
+      <thead>
+      <tr>
+        <th>Imię</th>
+        <th>Data urodzenia</th>
+        <th>Akcje</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let z of zwierzaki">
+        <td>{{ z.imie }}</td>
+        <td>{{ z.dataUrodzenia }}</td>
+        <td>
+          <button [routerLink]="['/wlasciciele', wlascicielId, 'zwierzeta', z.id || z.id, 'edit']"
+                  style="background-color: #004444; color: white; padding: 5px 10px; cursor: pointer; margin-right: 5px;">
+            Edytuj
+          </button>
+
+          <button [routerLink]="['/wlasciciele', wlascicielId, 'zwierzeta', z.id || z.id]"
+                  style="background-color: blue; color: white; padding: 5px 10px; cursor: pointer;">
+            Szczegóły
+          </button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #brakDanych>
+    <p>Brak zwierząt dla tego właściciela.</p>
+  </ng-template>
+
+</div>
+
+<ng-template #blad>
+  <p style="color: red">{{ error }}</p>
+</ng-template>
+
+<br />
+<button routerLink="/wlasciciele">Powrót do listy właścicieli</button>

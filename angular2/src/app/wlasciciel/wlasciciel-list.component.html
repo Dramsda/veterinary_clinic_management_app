@@ -1,0 +1,28 @@
+<h2>Lista Właścicieli</h2>
+<a routerLink="/wlasciciele/new">+ Dodaj właściciela</a>
+<div *ngIf="wlasciciele.length > 0; else empty">
+  <table>
+    <thead>
+    <tr>
+      <th>Nazwa (Imię i Nazwisko)</th>
+      <th>Akcje</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let w of wlasciciele">
+      <td>{{ w.imie }} {{ w.nazwisko }}</td>
+
+
+      <td>
+        <button class="button1" (click)="onDelete(w)">Usuń</button>
+        <button class="button2" (click)="onEdit(w)">Edytuj</button>
+        <button class="button3" (click)="onDetails(w)">Szczegóły</button>
+      </td>
+    </tr>
+    </tbody>
+
+  </table>
+</div>
+<ng-template #empty>
+  <p>Brak danych do wyświetlenia.</p>
+</ng-template>
